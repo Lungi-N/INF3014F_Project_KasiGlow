@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provider hub — KasiGlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="glowlink.css">
+</head>
+<body data-page="provider-dashboard">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">KasiGlow</a>
+  <div class="nav-links">
+    <a href="index.html" class="nl">Home</a>
+    <a href="services.html" class="nl">Services</a>
+    <a href="providers.html" class="nl">Providers</a>
+    <a href="safety.html" class="nl">Safety</a>
+    <a href="saved.html" class="nl">Saved</a>
+    <a href="dashboard.html" class="nl">My Bookings</a>
+    <a href="provider-dashboard.html" class="nl">Provider Hub</a>
+  </div>
+  <div class="nav-r">
+    <button type="button" class="nav-cart" onclick="toggleCart()" aria-label="Open cart">Cart<span class="cart-badge" id="cb"></span></button>
+    <a href="checkout.html" class="nl nav-cta">Book Now</a>
+    <button type="button" class="hamburger" onclick="toggleMob()">Menu</button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mob">
+  <a href="index.html" class="nl">Home</a>
+  <a href="services.html" class="nl">Services</a>
+  <a href="providers.html" class="nl">Providers</a>
+  <a href="safety.html" class="nl">Safety Companion</a>
+  <a href="saved.html" class="nl">Saved Stylists</a>
+  <a href="dashboard.html" class="nl">My Bookings</a>
+  <a href="provider-dashboard.html" class="nl">Provider Hub</a>
+  <a href="checkout.html" class="nl nav-cta" style="margin-top:8px;justify-content:center;display:flex">Book Now</a>
+</div>
+
+<div class="overlay" id="ov" onclick="toggleCart()"></div>
+<div class="drawer" id="dr">
+  <div class="dh"><h2>Your cart</h2><button type="button" class="d-close" onclick="toggleCart()" aria-label="Close">×</button></div>
+  <div class="d-items" id="di"></div>
+  <div class="d-foot">
+    <div class="d-total"><span class="d-total-l">Total</span><span class="d-total-v" id="dt">R0</span></div>
+    <button type="button" class="btn-checkout" onclick="location.href='checkout.html'">Proceed to checkout</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<div class="page-top">
+  <h1>Provider hub</h1>
+  <p>Static preview for artists managing KasiGlow. Customer-facing discovery still lives under Services and Providers.</p>
+</div>
+
+<section class="sec" style="background:var(--blush);padding-top:0">
+  <div class="sec-hd" style="margin-bottom:24px">
+    <div><div class="sec-t">Provider hub</div><div class="sec-sub">A provider-focused dashboard for bookings, earnings, services and safety.</div></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="panel" style="margin:0">
+      <h3>Today's bookings</h3>
+      <p style="font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--plum);margin-top:8px">3</p>
+      <p style="color:var(--mid);font-size:13px">Time, client, service</p>
+    </div>
+    <div class="panel" style="margin:0">
+      <h3>Upcoming appointments</h3>
+      <p style="font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--plum);margin-top:8px">7</p>
+      <p style="color:var(--mid);font-size:13px">Next 5 days</p>
+    </div>
+    <div class="panel" style="margin:0">
+      <h3>Total earnings</h3>
+      <p style="font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--plum);margin-top:8px">R4 280</p>
+      
+    </div>
+    <div class="panel" style="margin:0">
+      <h3>Quick stats</h3>
+      <p style="font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--plum);margin-top:8px">94%</p>
+      <p style="color:var(--mid);font-size:13px">Bookings, rating, repeat clients</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🧑🏽‍💼 Dashboard Overview</h3>
+    <p style="color:var(--mid);font-size:14px;line-height:1.8">This is the first thing providers see. Today’s bookings, upcoming appointments, total earnings and quick stats should be visible immediately so providers can understand how their business is doing at a glance.</p>
+  </div>
+
+  <div class="panel">
+    <h3>📅 Booking Management</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>View all bookings (pending, confirmed, completed)</li>
+      <li>Accept or decline requests</li>
+      <li>Mark appointments as completed</li>
+      <li>Track cancellations and no-shows</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">Important because no-shows and poor scheduling are a major pain point.</p>
+  </div>
+
+  <div class="panel">
+    <h3>💸 Payments & Earnings</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>Total income earned</li>
+      <li>Pending payouts</li>
+      <li>Deposit tracking (30% upfront payments)</li>
+      <li>Payment methods breakdown (cash / EFT)</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">Keeps finances transparent and motivating for providers.</p>
+  </div>
+
+  <div class="panel">
+    <h3>🛠️ Services & Pricing</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>Add and edit services like braids, nails, lashes</li>
+      <li>Set prices and service duration</li>
+      <li>Create special packages</li>
+      <li>Replace informal “DM for price” culture</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>🖼️ Portfolio / Profile Management</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>Upload photos of work</li>
+      <li>Edit bio, location and working hours</li>
+      <li>Show mobile service availability</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">This is their online brand and helps them attract more clients.</p>
+  </div>
+
+  <div class="panel">
+    <h3>⭐ Reviews & Ratings</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>View customer reviews</li>
+      <li>Respond to feedback</li>
+      <li>See average rating</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">Builds trust and encourages better service quality over time.</p>
+  </div>
+
+  <div class="panel">
+    <h3>📊 Analytics</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>Most booked services</li>
+      <li>Busy days and times</li>
+      <li>Repeat customers</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">Even basic insights can help providers make smarter decisions.</p>
+  </div>
+
+  <div class="panel">
+    <h3>🔔 Notifications & Communication</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>Booking alerts</li>
+      <li>Payment confirmations</li>
+      <li>WhatsApp integration for messages</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">Very important in the South African context where WhatsApp is dominant.</p>
+  </div>
+
+  <div class="panel">
+    <h3>🛡️ Safety & Verification</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>Verification status (ID checked or not)</li>
+      <li>Safety guidelines</li>
+      <li>Emergency contact info</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">Aligned with the platform’s unique safety feature to build trust.</p>
+  </div>
+
+  <div class="panel">
+    <h3>🎓 Training / Growth</h3>
+    <ul style="color:var(--mid);font-size:14px;line-height:1.8;padding-left:18px;margin-top:10px">
+      <li>Short guides on pricing, customer service, branding</li>
+      <li>Tips for growing a beauty business</li>
+      <li>Financial literacy basics</li>
+    </ul>
+    <p style="color:var(--plum);font-size:13px;margin-top:10px">Adds social impact depth and long-term empowerment.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div><div class="fb">KasiGlow</div><div class="fd">Connecting township beauty entrepreneurs with customers across South Africa.</div></div>
+    <div><div class="fh">Platform</div><ul class="fl"><li><a href="services.html">Browse services</a></li><li><a href="providers.html">Find providers</a></li><li><a href="safety.html">Safety Companion</a></li><li><a href="saved.html">Saved stylists</a></li></ul></div>
+    <div><div class="fh">Services</div><ul class="fl"><li><a href="services.html?cat=braiding">Braiding</a></li><li><a href="services.html?cat=nails">Nails</a></li><li><a href="services.html?cat=lashes">Lashes</a></li><li><a href="services.html?cat=hair">Hair</a></li></ul></div>
+    <div><div class="fh">Support</div><ul class="fl"><li><a href="dashboard.html">My dashboard</a></li><li><a href="provider-dashboard.html">Provider hub</a></li><li><a href="#">GBV: 0800 428 428</a></li><li><a href="#">SAPS: 10111</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 KasiGlow · INF3014F · UCT</span><span style="color:var(--gold)">Empowering township beauty</span></div>
+</footer>
+
+<script src="kasiglow-app.js"></script>
+</body>
+</html>
+
+
+
+
